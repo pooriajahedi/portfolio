@@ -34,6 +34,8 @@ class ProjectResource extends JsonResource
             'projectUrl' => $this->project_url,
             'image' => $this->localizedImage(),
             'gallery' => $this->localizedGallery(),
+            'isOwnProduct' => (bool) $this->is_own_product,
+            'showcase' => $this->localizedShowcase(),
             'category' => $this->category ? new ProjectCategoryResource($this->category) : null,
             'readingMinutes' => $this->estimateReadingMinutes($description),
             'publishedAt' => optional($this->created_at)?->toDateString(),
@@ -60,6 +62,36 @@ class ProjectResource extends JsonResource
         $count = count(array_filter($words, fn ($word): bool => $word !== ''));
 
         return max(1, (int) ceil($count / 80));
+    }
+
+    /**
+     * The feature slides and phone shot of an own product; a slide without any picture is skipped.
+     *
+     * @return array{slides: list<array<string, array<string, string|null>>>, phone: array{fa: string|null, en: string|null}}|null
+     */
+    private function localizedShowcase(): ?array
+    {
+        if (! $this->is_own_product) {
+            return null;
+        }
+
+        $pair = fn (mixed $fa, mixed $en): array => ['fa' => $fa ?: $en, 'en' => $en ?: $fa];
+        $image = fn (array $item, string $key): array => $pair(
+            $this->resolvePath($item[$key] ?? null),
+            $this->resolvePath($item["{$key}_en"] ?? null),
+        );
+
+        $slides = collect($this->showcase['slides'] ?? [])
+            ->map(fn (array $slide): array => [
+                'title' => $pair((string) ($slide['title'] ?? ''), (string) ($slide['title_en'] ?? '')),
+                'text' => $pair((string) ($slide['text'] ?? ''), (string) ($slide['text_en'] ?? '')),
+                'image' => $image($slide, 'image'),
+            ])
+            ->filter(fn (array $slide): bool => filled($slide['image']['fa']))
+            ->values()
+            ->all();
+
+        return ['slides' => $slides, 'phone' => $image($this->showcase ?? [], 'phone')];
     }
 
     /**

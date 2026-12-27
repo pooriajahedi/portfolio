@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Projects;
 
 use App\Filament\Forms\ProjectMediaTabs;
+use App\Filament\Forms\ProjectShowcaseSection;
 use App\Filament\Resources\Projects\Pages\ManageProjects;
 use App\Models\Project;
 use BackedEnum;
@@ -104,6 +105,11 @@ class ProjectResource extends Resource
                         Toggle::make('is_active')
                             ->label('فعال')
                             ->default(true),
+                        Toggle::make('is_own_product')
+                            ->label('محصول خودم')
+                            ->helperText('تمام عرض و با ویترین ویژه نمایش داده می‌شود.')
+                            ->live(),
+                        ProjectShowcaseSection::make(),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),

@@ -19,6 +19,8 @@ use Throwable;
  * and link, which are replaced when the folder carries different ones. Two per-item flags in data.json
  * widen that: `sync_text` also replaces the title and description of an existing project, and
  * `update_only` makes sure a project missing from this database is never created.
+ * `sync_showcase` rewrites the tags and the own-product showcase of an existing project, and `pin_first`
+ * moves the project to the top of the list.
  */
 final class ProjectCatalog
 {
@@ -51,6 +53,10 @@ final class ProjectCatalog
                     if ($existing === null) {
                         $this->create($item, collect($data['categories'])->firstWhere('slug', $item['category_slug'] ?? null));
 
+                        if ($item['pin_first'] ?? false) {
+                            $this->pinFirst($this->find($item));
+                        }
+
                         continue;
                     }
 
@@ -58,6 +64,14 @@ final class ProjectCatalog
 
                     if ($item['sync_text'] ?? false) {
                         $this->syncText($existing, $item);
+                    }
+
+                    if ($item['sync_showcase'] ?? false) {
+                        $this->syncShowcase($existing, $item);
+                    }
+
+                    if ($item['pin_first'] ?? false) {
+                        $this->pinFirst($existing);
                     }
                 }
             });
@@ -162,6 +176,7 @@ final class ProjectCatalog
             'project_category_id' => $categoryId,
             'sort_order' => ((int) DB::table('projects')->max('sort_order')) + 1,
             'is_active' => (bool) ($item['is_active'] ?? true),
+            ...$this->showcaseColumns($item),
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -210,11 +225,40 @@ final class ProjectCatalog
         DB::table('projects')->where('id', $existing->id)->update($text + ['updated_at' => now()]);
     }
 
+    /** @param  array<string, mixed>  $item */
+    private function syncShowcase(object $existing, array $item): void
+    {
+        DB::table('projects')->where('id', $existing->id)->update($this->showcaseColumns($item) + [
+            'tags' => $this->json($item['tags'] ?? []),
+            'project_url' => $item['project_url'] ?? $existing->project_url,
+            'updated_at' => now(),
+        ]);
+    }
+
+    /**
+     * Only for items that carry a showcase, so older catalogs still run before the columns exist.
+     *
+     * @param  array<string, mixed>  $item
+     * @return array<string, mixed>
+     */
+    private function showcaseColumns(array $item): array
+    {
+        return isset($item['showcase'])
+            ? ['is_own_product' => (bool) ($item['is_own_product'] ?? false), 'showcase' => $this->json($item['showcase'])]
+            : [];
+    }
+
+    private function pinFirst(object $project): void
+    {
+        DB::table('projects')->where('id', '!=', $project->id)->increment('sort_order');
+        DB::table('projects')->where('id', $project->id)->update(['sort_order' => 1]);
+    }
+
     /** @return list<string> */
     private function inUse(): array
     {
         return DB::table('projects')
-            ->get(['image_path', 'image_path_en', 'gallery_paths', 'gallery_paths_en'])
+            ->get()
             ->flatMap(fn (object $row): array => $this->paths($row))
             ->unique()
             ->values()
@@ -232,7 +276,15 @@ final class ProjectCatalog
         $record = (array) $record;
         $list = fn (mixed $value): array => is_string($value) ? (json_decode($value, true) ?? []) : ($value ?? []);
 
+        $showcase = $list($record['showcase'] ?? null);
+
         return array_values(array_unique(array_filter([
+            ...array_merge([], ...array_map(
+                fn (array $slide): array => [$slide['image'] ?? null, $slide['image_en'] ?? null],
+                $showcase['slides'] ?? [],
+            )),
+            $showcase['phone'] ?? null,
+            $showcase['phone_en'] ?? null,
             $record['image_path'] ?? null,
             $record['image_path_en'] ?? null,
             ...$list($record['gallery_paths'] ?? null),

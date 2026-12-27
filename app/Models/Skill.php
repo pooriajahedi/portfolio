@@ -78,6 +78,11 @@ class Skill extends Model
             'logos:express' => 'Express',
             'logos:graphql' => 'GraphQL',
 
+            // AI
+            'mdi:ai-agent' => 'AI agent',
+            'mdi:ai-context' => 'AI context',
+            'mdi:ai-product' => 'AI in products',
+
             // Database
             'logos:mysql' => 'MySQL',
             'logos:postgresql' => 'PostgreSQL',

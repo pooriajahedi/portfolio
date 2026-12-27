@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import FeaturedProduct from './FeaturedProduct.vue';
 import ProjectCard from './ProjectCard.vue';
 import SectionHeader from './SectionHeader.vue';
 import { useLang } from '../../composables/useLang';
@@ -39,8 +40,12 @@ const visibleProjects = computed(() =>
 
 const heading = computed(() => t(props.title) || t({ fa: 'نمونه‌کارها', en: 'Selected work' }));
 
+// Own products take a full row each, ahead of the grid.
+const ownProducts = computed(() => visibleProjects.value.filter((project) => project.isOwnProduct));
+const otherProjects = computed(() => visibleProjects.value.filter((project) => !project.isOwnProduct));
+
 // A lead card keeps the two-column grid full: it is only needed when the count is odd.
-const hasLeadCard = computed(() => visibleProjects.value.length % 2 === 1);
+const hasLeadCard = computed(() => otherProjects.value.length % 2 === 1);
 </script>
 
 <template>
@@ -89,8 +94,16 @@ const hasLeadCard = computed(() => visibleProjects.value.length % 2 === 1);
         </div>
 
         <div class="mt-11 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <FeaturedProduct
+                v-for="project in ownProducts"
+                :key="project.id"
+                :project="project"
+                class="md:col-span-2"
+                @open="emit('open', $event)"
+            />
+
             <ProjectCard
-                v-for="(project, index) in visibleProjects"
+                v-for="(project, index) in otherProjects"
                 :key="project.id"
                 :project="project"
                 :featured="hasLeadCard && index === 0"
