@@ -39,10 +39,7 @@ const columns = CODE_COLUMNS.map((snippets) =>
     justify-content: space-around;
     height: 100%;
     padding-inline: 0.75rem;
-    /* A touch of blur keeps it a texture rather than something to read. */
-    filter: blur(1.2px);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    /* No filter or mask here: over moving layers they are repainted every frame and make scrolling stutter. */
 }
 
 .code-stream__column {
@@ -87,11 +84,13 @@ const columns = CODE_COLUMNS.map((snippets) =>
 .code-stream__shade {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        ellipse 36% 56% at var(--shade-x) 52%,
-        color-mix(in srgb, var(--bg) 92%, transparent) 22%,
-        transparent 100%
-    );
+    background:
+        linear-gradient(180deg, var(--bg) 0, transparent 16%, transparent 84%, var(--bg) 100%),
+        radial-gradient(
+            ellipse 36% 56% at var(--shade-x) 52%,
+            color-mix(in srgb, var(--bg) 92%, transparent) 22%,
+            transparent 100%
+        );
 }
 
 @keyframes code-scroll {

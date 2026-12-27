@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 
 const HEADER_OFFSET = -80;
 
-/** Inertial smooth scrolling for the whole page (respects reduced motion). */
+/** Smooth scrolling to anchors. The mouse wheel stays native, so it never lags behind the hand. */
 export function useSmoothScroll() {
     let lenis = null;
     let raf = 0;
@@ -36,7 +36,7 @@ export function useSmoothScroll() {
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        lenis = new Lenis({ duration: 1.1, smoothWheel: false });
 
         const loop = (time) => {
             lenis.raf(time);
