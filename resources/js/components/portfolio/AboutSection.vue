@@ -20,7 +20,8 @@ const order = (position) => n(position).padStart(2, n(0));
         <SectionHeader index="01" :label="t({ fa: 'درباره من', en: 'About me' })" />
 
         <div class="mt-9 flex flex-wrap items-start gap-x-20 gap-y-10">
-            <h2 v-if="t(about.headline)" class="heading min-w-0 flex-[1_1_28rem] text-[clamp(1.75rem,3.6vw,3rem)]">
+            <!-- Beside the text on wide screens the headline follows the reader; stacked, it scrolls away as usual. -->
+            <h2 v-if="t(about.headline)" class="heading min-w-0 flex-[1_1_28rem] text-[clamp(1.75rem,3.6vw,3rem)] lg:sticky lg:top-32">
                 {{ t(about.headline) }}
             </h2>
 
