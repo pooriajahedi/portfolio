@@ -40,6 +40,8 @@ class PublicContentController extends Controller
         'gallery_paths',
         'gallery_paths_en',
         'project_category_id',
+        'is_own_product',
+        'showcase',
         'created_at',
         'updated_at',
     ];

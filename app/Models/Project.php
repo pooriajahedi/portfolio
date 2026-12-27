@@ -29,6 +29,8 @@ class Project extends Model
         'project_category_id',
         'sort_order',
         'is_active',
+        'is_own_product',
+        'showcase',
     ];
 
     protected function casts(): array
@@ -40,6 +42,8 @@ class Project extends Model
             'project_category_id' => 'integer',
             'sort_order' => 'integer',
             'is_active' => 'boolean',
+            'is_own_product' => 'boolean',
+            'showcase' => 'array',
         ];
     }
 
