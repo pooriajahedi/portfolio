@@ -45,7 +45,7 @@ const timeline = computed(() =>
         <SectionHeader index="03" :label="t({ fa: 'مسیر حرفه‌ای', en: 'Experience' })" />
 
         <div class="mt-9 flex flex-wrap items-start gap-x-[4.5rem] gap-y-12">
-            <div class="min-w-0 flex-[1_1_18rem] lg:max-w-[25rem]">
+            <div class="min-w-0 flex-[1_1_18rem] lg:sticky lg:top-32 lg:max-w-[25rem]">
                 <h2 class="heading text-[clamp(1.75rem,3.6vw,3rem)]">{{ t({ fa: 'مسیر حرفه‌ای', en: 'Experience' }) }}</h2>
 
                 <template v-if="resumeUrl">

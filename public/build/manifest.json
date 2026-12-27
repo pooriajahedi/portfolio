@@ -24,7 +24,7 @@
     "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-46Y8cGDE.css",
+    "file": "assets/app-oA_wVS7j.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -48,7 +48,7 @@
     "isEntry": true
   },
   "resources/js/portfolio.js": {
-    "file": "assets/portfolio-CTzQzJu2.js",
+    "file": "assets/portfolio-DMQDN7jU.js",
     "name": "portfolio",
     "src": "resources/js/portfolio.js",
     "isEntry": true,
