@@ -1,0 +1,109 @@
+{
+    "categories": [
+        {
+            "slug": "web-application",
+            "title": "اپلیکیشن ها",
+            "title_en": "Web Applications"
+        }
+    ],
+    "projects": [
+        {
+            "slug": "lenz-trading-journal",
+            "title": "ژورنال معاملاتی لنز؛ ژورنال، چارت زنده و مدیریت سرمایه",
+            "title_en": "Lenz Trading Journal: journal, live charts and risk management",
+            "description": "لنز محصول خودم است: ایده، طراحی، توسعه و نگه‌داری‌اش با من است. پنلی برای معامله‌گرها که ژورنال معاملات، چارت زنده و مدیریت سرمایه را یک‌جا جمع می‌کند.\n\nدر ژورنال، معامله‌ها خودکار از متاتریدر ثبت می‌شوند، همراه یادداشت و عکس چارت. داشبورد، تقویم سود و زیان، تحلیل استراتژی‌ها و گزارش ۱۱ پنجره‌ی زمانی نشان می‌دهند چه چیزی واقعاً جواب می‌دهد.\n\nبخش بازار چارت زنده‌ی خودش را دارد: ابزار رسم، هشدار قیمت با اعلان در سایت و سیستم‌عامل، ریپلی بازار، معامله‌ی دمو، دستیار هوش مصنوعی، تقویم اقتصادی و ساعت سشن‌ها.\n\nبرای متاتریدر اکسپرت Lenz Pro را نوشتم که حجم معامله را از روی درصد ریسک و حد ضرر حساب می‌کند و سقف ضرر روزانه دارد.\n\nرابط فارسی و انگلیسی است، روی موبایل مثل یک برنامه نصب می‌شود و با Laravel، Vue ۳، Vuetify و MySQL ساخته شده.",
+            "description_en": "Lenz is my own product: the idea, design, development and upkeep are mine. It is a panel for traders that brings a trading journal, live charts and risk management into one place.\n\nThe journal records trades from MetaTrader on its own, with notes and chart screenshots. The dashboard, the P&L calendar, strategy analytics and a report over 11 time windows show what is actually working.\n\nThe market section has its own live chart: drawing tools, price alerts delivered on the site and by the operating system, market replay, demo trading, an AI assistant, an economic calendar and session clocks.\n\nFor MetaTrader I wrote Lenz Pro, an expert advisor that sizes each position from the risk percentage and stop loss, and enforces a daily loss limit.\n\nThe interface is in Persian and English, installs on phones like an app, and is built with Laravel, Vue 3, Vuetify and MySQL.",
+            "tags": [
+                "Laravel",
+                "Vue 3",
+                "Vuetify",
+                "Pinia",
+                "MySQL",
+                "Sanctum",
+                "Lightweight Charts",
+                "MQL5"
+            ],
+            "brand_color": "#696cff",
+            "cover_type": "web",
+            "project_url": "https://lenzjournal.ir/",
+            "category_slug": "web-application",
+            "image_path": "projects/gallery/lenz-market-fa.webp",
+            "image_path_en": "projects/gallery/lenz-market-en.webp",
+            "gallery_paths": [
+                "projects/gallery/lenz-market-fa.webp",
+                "projects/gallery/lenz-replay-fa.webp",
+                "projects/gallery/lenz-marketchat-fa.webp",
+                "projects/gallery/lenz-dashboard-fa.webp",
+                "projects/gallery/lenz-calendar-fa.webp",
+                "projects/gallery/lenz-windows-fa.webp"
+            ],
+            "gallery_paths_en": [
+                "projects/gallery/lenz-market-en.webp",
+                "projects/gallery/lenz-replay-en.webp",
+                "projects/gallery/lenz-marketchat-en.webp",
+                "projects/gallery/lenz-dashboard-en.webp",
+                "projects/gallery/lenz-calendar-en.webp",
+                "projects/gallery/lenz-windows-en.webp"
+            ],
+            "is_active": true,
+            "is_own_product": true,
+            "showcase": {
+                "slides": [
+                    {
+                        "title": "چارت زنده",
+                        "title_en": "Live charts",
+                        "text": "طلا، یورو، بیت‌کوین و داوجونز با ابزار رسم، اندیکاتور، هشدار قیمت و معامله‌ی دمو.",
+                        "text_en": "Gold, euro, bitcoin and Dow Jones with drawing tools, indicators, price alerts and demo trading.",
+                        "image": "projects/gallery/lenz-market-fa.webp",
+                        "image_en": "projects/gallery/lenz-market-en.webp"
+                    },
+                    {
+                        "title": "ریپلی بازار",
+                        "title_en": "Market replay",
+                        "text": "بازار گذشته را کندل به کندل دوباره اجرا کن و روی آن تمرین معامله بگیر.",
+                        "text_en": "Run past markets again candle by candle and practise trading on them.",
+                        "image": "projects/gallery/lenz-replay-fa.webp",
+                        "image_en": "projects/gallery/lenz-replay-en.webp"
+                    },
+                    {
+                        "title": "دستیار هوش مصنوعی",
+                        "title_en": "AI assistant",
+                        "text": "چند کندل را انتخاب کن و درباره‌ی همان بازه از چارت بپرس.",
+                        "text_en": "Select a range of candles and ask about exactly that part of the chart.",
+                        "image": "projects/gallery/lenz-marketchat-fa.webp",
+                        "image_en": "projects/gallery/lenz-marketchat-en.webp"
+                    },
+                    {
+                        "title": "داشبورد",
+                        "title_en": "Dashboard",
+                        "text": "سود خالص، نرخ برد، ضریب سود و امید ریاضی در یک نگاه.",
+                        "text_en": "Net profit, win rate, profit factor and expectancy at a glance.",
+                        "image": "projects/gallery/lenz-dashboard-fa.webp",
+                        "image_en": "projects/gallery/lenz-dashboard-en.webp"
+                    },
+                    {
+                        "title": "تقویم سود و زیان",
+                        "title_en": "P&L calendar",
+                        "text": "نتیجه‌ی هر روز و هر هفته با رنگ، در تقویم شمسی یا میلادی.",
+                        "text_en": "Every day and week coloured by result, on a Jalali or Gregorian calendar.",
+                        "image": "projects/gallery/lenz-calendar-fa.webp",
+                        "image_en": "projects/gallery/lenz-calendar-en.webp"
+                    },
+                    {
+                        "title": "پنجره‌های زمانی",
+                        "title_en": "Time windows",
+                        "text": "روز معاملاتی در ۱۱ پنجره، تا معلوم شود کدام ساعت به نفع توست.",
+                        "text_en": "The trading day split into 11 windows, to show which hours work for you.",
+                        "image": "projects/gallery/lenz-windows-fa.webp",
+                        "image_en": "projects/gallery/lenz-windows-en.webp"
+                    }
+                ],
+                "phone": "projects/showcase/lenz-phone-fa.webp",
+                "phone_en": "projects/showcase/lenz-phone-en.webp"
+            },
+            "sync_text": true,
+            "sync_showcase": true,
+            "pin_first": true
+        }
+    ]
+}
